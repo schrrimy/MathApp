@@ -15,11 +15,17 @@ public class MathTrainer {
         int b = 8;
         System.out.print("How much is " + a + " + " + b + "? ");
         int answer = scanner.nextInt();
-        int rightAnswer = a + b;
-        if (answer == rightAnswer) {
-            System.out.println("Good job! " + rightAnswer + " is correct.");
+        int correctAnswer = a + b;
+
+        if (isAnswerCorrect(answer, correctAnswer)) {
+            System.out.println("Good job! " + correctAnswer + " is correct.");
         } else {
-            System.out.println("Wrong. " + a + " + " + b + " is " + rightAnswer + ".");
+            System.out.println("Wrong. " + a + " + " + b + " is " + correctAnswer + ".");
         }
     }
+
+    static boolean isAnswerCorrect(int answer, int correctAnswer) {
+        return answer == correctAnswer;
+    }
+
 }
