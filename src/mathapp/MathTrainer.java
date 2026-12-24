@@ -11,17 +11,21 @@ public class MathTrainer {
         System.out.println("Hello, " + playerName
                 + "! Let's get started.");
 
-        int a = 7;
-        int b = 8;
-        System.out.print("How much is " + a + " + " + b + "? ");
-        int answer = scanner.nextInt();
-        int correctAnswer = a + b;
+        for (int i = 0; i < 5; i++) {
 
-        if (isAnswerCorrect(answer, correctAnswer)) {
-            System.out.println("Good job! " + correctAnswer + " is correct.");
-        } else {
-            System.out.println("Wrong. " + a + " + " + b + " is " + correctAnswer + ".");
+            int a = 7;
+            int b = 8;
+            System.out.print("How much is " + a + " + " + b + "? ");
+            int answer = scanner.nextInt();
+            int correctAnswer = a + b;
+
+            if (isAnswerCorrect(answer, correctAnswer)) {
+                System.out.println("Well done! " + correctAnswer + " is correct.");
+            } else {
+                System.out.println("Wrong. " + a + " + " + b + " is " + correctAnswer + ".");
+            }
         }
+        System.out.println("Good job, " + playerName + "! See you soon!");
     }
 
     static boolean isAnswerCorrect(int answer, int correctAnswer) {
