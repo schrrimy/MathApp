@@ -1,5 +1,6 @@
 package mathapp;
 
+import java.util.Random;
 import java.util.Scanner;
 
 public class MathTrainer {
@@ -11,10 +12,11 @@ public class MathTrainer {
         System.out.println("Hello, " + playerName
                 + "! Let's get started.");
 
-        for (int i = 0; i < 5; i++) {
+        Random random = new Random();
 
-            int a = 7;
-            int b = 8;
+        for (int i = 0; i < 5; i++) {
+            int a = random.nextInt(1,11);
+            int b = random.nextInt(1,11);
             System.out.print("How much is " + a + " + " + b + "? ");
             int answer = scanner.nextInt();
             int correctAnswer = a + b;
