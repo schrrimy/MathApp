@@ -23,16 +23,8 @@ public class MathTrainer {
         for (int i = 0; i < 5; i++) {
             int a = random.nextInt(1, 11);
             int b = random.nextInt(1, 11);
-            System.out.print("Task " + (i + 1) + ". How much is " + a + " + " + b + "? ");
-            int answer = scanner.nextInt();
-            int correctAnswer = a + b;
-
-            if (isAnswerCorrect(answer, correctAnswer)) {
-                System.out.println("Well done! " + correctAnswer + " is correct.");
-                correctAnswersWarmUp1++;
-            } else {
-                System.out.println("Wrong. " + a + " + " + b + " is " + correctAnswer + ".");
-            }
+            String question = "Task " + (i + 1) + ". How much is " + a + " + " + b;
+            correctAnswersWarmUp1 += round(scanner, question, a + b);
         }
 
         System.out.println("Good job, " + playerName + "! " +
@@ -47,18 +39,8 @@ public class MathTrainer {
             int b = random.nextInt(1, 11);
             int c = random.nextInt(1, 11);
             int d = random.nextInt(1, 11);
-
-            System.out.print("Task " + (i + 1) + ". How much is " + a + " * " + b + " + " + c + " * " + d + "? ");
-            int answer = scanner.nextInt();
-            int correctAnswer = a * b + c * d;
-
-            if (isAnswerCorrect(answer, correctAnswer)) {
-                System.out.println("Well done! " + correctAnswer + " is correct.");
-                correctAnswersWarmUp2++;
-            } else {
-                System.out.println("Wrong. " + a + " * " + b + " + " + c + " * " + d + " = " +
-                        a * b + " + " + c * d + " = " + correctAnswer + ".");
-            }
+            String question = "Task " + (i + 1) + ". How much is " + a + " * " + b + " + " + c + " * " + d;
+            correctAnswersWarmUp2 += round(scanner, question, a * b + c * d);
         }
 
         System.out.println("Good job, " + playerName + "! " +
@@ -70,5 +52,20 @@ public class MathTrainer {
 
     static boolean isAnswerCorrect(int answer, int correctAnswer) {
         return answer == correctAnswer;
+    }
+
+    // Asks a question, reads the answer and checks it.
+    // Returns 1 if correct, 0 otherwise.
+
+    static int round(Scanner scanner, String question, int correctAnswer) {
+        System.out.print(question + "? ");
+        int answer = scanner.nextInt();
+        if (isAnswerCorrect(answer, correctAnswer)) {
+            System.out.println("Well done! " + correctAnswer + ".");
+            return 1;
+        } else {
+            System.out.println("Wrong. Correct answer is " + correctAnswer + ".");
+            return 0;
+        }
     }
 }
