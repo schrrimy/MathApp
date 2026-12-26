@@ -1,5 +1,6 @@
 package mathapp;
 
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -48,11 +49,20 @@ public class MathTrainer {
         int totalCorrectAnswersWarmUp = correctAnswersWarmUp1 + correctAnswersWarmUp2;
         System.out.println();
         System.out.println("In total " + totalCorrectAnswersWarmUp + " out of 10. See you soon!");
+
+        System.out.println("Your session:");
+        for (String record : history) {
+            System.out.println(record);
+        }
     }
 
     static boolean isAnswerCorrect(int answer, int correctAnswer) {
         return answer == correctAnswer;
     }
+
+    // Session history: one line per answered task.
+    static ArrayList<String> history = new ArrayList<>();
+
 
     // Asks a question, reads the answer and checks it.
     // Returns 1 if correct, 0 otherwise.
@@ -60,12 +70,13 @@ public class MathTrainer {
     static int round(Scanner scanner, String question, int correctAnswer) {
         System.out.print(question + "? ");
         int answer = scanner.nextInt();
-        if (isAnswerCorrect(answer, correctAnswer)) {
+        boolean correct = isAnswerCorrect(answer, correctAnswer);
+        history.add(question + "? " + answer + (correct ? " - correct" : " - wrong"));
+        if (correct) {
             System.out.println("Well done! " + correctAnswer + ".");
             return 1;
-        } else {
-            System.out.println("Wrong. Correct answer is " + correctAnswer + ".");
-            return 0;
         }
+        System.out.println("Wrong. Correct answer is " + correctAnswer + ".");
+        return 0;
     }
 }
