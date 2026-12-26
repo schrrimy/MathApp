@@ -48,12 +48,17 @@ public class MathTrainer {
                 "You answered " + correctAnswersWarmUp2 + " out of 5.");
         int totalCorrectAnswersWarmUp = correctAnswersWarmUp1 + correctAnswersWarmUp2;
         System.out.println();
-        System.out.println("In total " + totalCorrectAnswersWarmUp + " out of 10. See you soon!");
+        System.out.println("In total " + totalCorrectAnswersWarmUp + " out of 10.");
 
         System.out.println("Your session:");
         for (String record : history) {
             System.out.println(record);
         }
+
+        int totalTasks = history.size();
+        int percent = (totalCorrectAnswersWarmUp * 100) / totalTasks;
+        System.out.println("In total " + totalCorrectAnswersWarmUp + " out of " +
+                totalTasks + " (" + percent + "%). See you soon!");
     }
 
     static boolean isAnswerCorrect(int answer, int correctAnswer) {
