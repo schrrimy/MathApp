@@ -87,6 +87,19 @@ public class MathTrainer {
 
     static int egeEasy(Scanner scanner, Random random) {
         int correctAnswers = 0;
+        for (int i = 0; i < TOTAL_TASKS; i++) {
+            int taskType = random.nextInt(1, 2);
+            String question = "";
+            int correctAnswer = 0;
+            if (taskType == 1) {
+                int base = random.nextInt(2, 5);
+                int k = random.nextInt(1, 6);
+                int b = random.nextInt(k + 1, k + 7);
+                question = "Task " + (i + 1) + ". Solve: " + base + "^(" + b + " - x) = " + power(base, k);
+                correctAnswer = b - k;
+            }
+            correctAnswers += round(scanner, question, correctAnswer);
+        }
         return correctAnswers;
     }
 
@@ -99,17 +112,24 @@ public class MathTrainer {
         return answer == correctAnswer;
     }
 
+    static int power(int base, int exp) {
+        int result = 1;
+        for (int i = 0; i < exp; i++) {
+            result = result * base;
+        }
+        return result;
+    }
 
     // Asks a question, reads the answer and checks it.
     // Returns 1 if correct, 0 otherwise.
 
     static int round(Scanner scanner, String question, int correctAnswer) {
-        System.out.print(question + "? ");
+        System.out.print(question + ": ");
         int answer = scanner.nextInt();
         boolean correct = isAnswerCorrect(answer, correctAnswer);
-        history.add(question + "? " + answer + (correct ? " - correct" : " - wrong"));
+        history.add(question + ": " + answer + (correct ? " - correct" : " - wrong"));
         if (correct) {
-            System.out.println("Well done! " + correctAnswer + ".");
+            System.out.println("Well done! " + correctAnswer + " is correct.");
             return 1;
         }
         System.out.println("Wrong. Correct answer is " + correctAnswer + ".");
