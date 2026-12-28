@@ -16,6 +16,7 @@ public class MathTrainer {
 
     public static void main(String[] args) {
 
+        // hello messages
         Scanner scanner = new Scanner(System.in);
         System.out.print("Hello! Input your name: ");
         String playerName = scanner.nextLine();
@@ -24,7 +25,40 @@ public class MathTrainer {
 
         Random random = new Random();
 
-        // === Warm Up. (a + b) and (a * b + c * d) tasks. ===
+        // choosing mode
+        System.out.println("Choose mode (input number only):");
+        System.out.println("1 - Warm Up");
+        System.out.println("2 - EGE (Easy)");
+        System.out.println("3 - EGE (Hard)");
+
+        int mode = scanner.nextInt();
+
+        int correctAnswers = 0;
+
+        if (mode == 1) {
+            correctAnswers = warmUp(scanner, random);
+        } else if (mode == 2) {
+            correctAnswers = egeEasy(scanner, random);
+        } else if (mode == 3) {
+            correctAnswers = egeHard(scanner, random);
+        }
+
+        System.out.println("Good job, " + playerName + "! " +
+                "You answered " + correctAnswers + " out of " + TOTAL_TASKS + ".");
+        System.out.println();
+
+        int totalTasks = history.size();
+        int percent = (correctAnswers * 100) / totalTasks;
+        System.out.println("Your session:");
+        for (String record : history) {
+            System.out.println(record);
+        }
+        System.out.println("In total " + correctAnswers + " out of " +
+                totalTasks + " (" + percent + "%). See you soon!");
+    }
+
+    // === Warm Up. (a + b) and (a * b + c * d) tasks. ===
+    static int warmUp(Scanner scanner, Random random) {
 
         int correctAnswers = 0;
 
@@ -48,24 +82,23 @@ public class MathTrainer {
 
             correctAnswers += round(scanner, question, correctAnswer);
         }
+        return correctAnswers;
+    }
 
-        System.out.println("Good job, " + playerName + "! " +
-                "You answered " + correctAnswers + " out of " + TOTAL_TASKS + ".");
-        System.out.println();
+    static int egeEasy(Scanner scanner, Random random) {
+        int correctAnswers = 0;
+        return correctAnswers;
+    }
 
-        int totalTasks = history.size();
-        int percent = (correctAnswers * 100) / totalTasks;
-        System.out.println("Your session:");
-        for (String record : history) {
-            System.out.println(record);
-        }
-        System.out.println("In total " + correctAnswers + " out of " +
-                totalTasks + " (" + percent + "%). See you soon!");
+    static int egeHard(Scanner scanner, Random random) {
+        int correctAnswers = 0;
+        return correctAnswers;
     }
 
     static boolean isAnswerCorrect(int answer, int correctAnswer) {
         return answer == correctAnswer;
     }
+
 
     // Asks a question, reads the answer and checks it.
     // Returns 1 if correct, 0 otherwise.
